@@ -2362,7 +2362,7 @@
   });
 
   // ---------- Server (PWA fetch API + fallback google.script.run) ----------
-  var API_URL = 'GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT_ANDA';
+  var API_URL = 'https://script.google.com/macros/s/AKfycbxK55HFYgs9Ege-oUEvOjBGqbBIkwtESlUU8nh-uJCEfqnthZ6JqGUySgk33CDhAvA4KQ/exec';
   function panggil(fn, args, ok, gagal) {
     if (window.google && google.script && google.script.run) {
       var r = google.script.run.withSuccessHandler(function (x) { ok && ok(x); }).withFailureHandler(function (e) { gagal && gagal(e && e.message ? e.message : String(e)); });
