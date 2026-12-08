@@ -1,11 +1,11 @@
 {
-  "name": "Tabungan Qurban · Masjid Baitussa'adah",
+  "name": "Tabungan Qurban \u00b7 Masjid Baitussa'adah",
   "short_name": "Tabungan Qurban",
   "description": "Catatan tabungan qurban DKM Masjid Baitussa'adah",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f2f2f7",
+  "background_color": "#112e20",
   "theme_color": "#2b6e4f",
   "icons": [
     {

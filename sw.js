@@ -1,4 +1,4 @@
-const CACHE = 'qurban-v1';
+const CACHE = 'qurban-v4';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
