@@ -3,12 +3,12 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
 <title>QURBAN 2027</title>
 <script>
   // TEMPEL URL WEB APP GOOGLE APPS SCRIPT ANDA DI BAWAH INI:
-  var API_URL = 'https://script.google.com/macros/s/AKfycbxK55HFYgs9Ege-oUEvOjBGqbBIkwtESlUU8nh-uJCEfqnthZ6JqGUySgk33CDhAvA4KQ/exec';
+  var API_URL = 'GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT_ANDA';
 </script>
 <link rel="manifest" href="manifest.json">
 <meta id="meta-theme" name="theme-color" content="#f2f2f7">
@@ -1446,11 +1446,7 @@
   .ms-close { width: 32px; height: 32px; border-radius: 50%; background: var(--panel2); color: var(--muted); font-size: .88rem; font-weight: 700; display: grid; place-items: center; flex: none; }
   .ms-close:active { opacity: .75; }
 
-  /* ===== Animasi Ringan (GPU-Only untuk HP RAM 4GB) ===== */
-  @keyframes tabIn {
-    from { opacity: 0; transform: translate3d(0, 6px, 0); }
-    to { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
   @keyframes menuIn {
     from { opacity: 0; transform: translate3d(0, 14px, 0); }
     to { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -1557,6 +1553,26 @@
   .font-seg button.on { background: var(--panel); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
   #lg-pin, #rs-pin, #a-pin { -webkit-text-security: disc; }
   html, body { transition: background-color .22s ease; }
+  .chip-nama { max-height: 92px !important; margin-bottom: 10px !important; }
+  .an-strip {
+    display: flex; flex-wrap: nowrap !important; overflow-x: auto !important;
+    max-height: none !important; gap: 6px; margin: -4px 0 14px !important;
+    padding: 2px 0; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .an-strip::-webkit-scrollbar { display: none; }
+  .an-strip button { flex: none; white-space: nowrap; font-size: .76rem !important; padding: 5px 11px !important; }
+  .an-dd-btn { width: 30px; height: 30px; border-radius: 8px; background: var(--panel2); color: var(--brand-text); font-size: .88rem; font-weight: 700; display: grid; place-items: center; flex: none; margin-left: 6px; }
+  .an-dd {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    max-height: 154px; overflow-y: auto; padding: 10px 12px;
+    background: var(--panel2); border-top: 1px solid var(--line);
+  }
+  .an-dd button {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 9px;
+    padding: 8px 10px; font-size: .82rem; font-weight: 600; color: var(--text);
+    text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .an-dd button.on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-text); }
 </style>
 <script>
   try {
@@ -1882,12 +1898,26 @@
 
   <!-- Tambah / ubah atas nama -->
   <div id="v-an" hidden>
-    <div class="detail-head-left" style="margin-bottom:14px"><b id="an-judul">Tambah data</b><span id="an-sub" hidden></span></div>
-    <label class="field"><span>Nama anggota</span><input id="an-anggota" maxlength="60" autocomplete="off" placeholder="Ketik, atau tekan nama di bawah"></label>
-    <div class="chip-nama" id="an-chips"></div>
-    <label class="field"><span>Nama Shohibul Qurban / Akikah</span><input id="an-nama" maxlength="60" autocomplete="off" placeholder="mis. Faizar"></label>
-    <div class="field"><span>Jenis</span>
-      <div class="jenis" id="an-jenis"><button type="button" data-j="Qurban">🐄 Qurban</button><button type="button" data-j="Akikah">🐐 Akikah</button></div></div>
+    <div class="detail-head-left" style="margin-bottom:14px"><b id="an-judul">Tambah Shohibul Qurban</b><span id="an-sub" hidden></span></div>
+    <div class="ios-card-form" style="margin-bottom:12px">
+      <div class="ios-f-row">
+        <span>Anggota</span>
+        <input id="an-anggota" maxlength="60" autocomplete="off" placeholder="Pilih atau ketik">
+        <button type="button" class="an-dd-btn" id="btn-an-dd" aria-label="Pilih anggota">▾</button>
+      </div>
+      <div class="an-dd" id="an-chips" hidden></div>
+      <label class="ios-f-row">
+        <span>Shohibul</span>
+        <input id="an-nama" maxlength="60" autocomplete="off" placeholder="mis. Faizar">
+      </label>
+      <div class="ios-f-row">
+        <span>Jenis</span>
+        <div class="font-seg" id="an-jenis">
+          <button type="button" data-j="Qurban" class="on">Qurban</button>
+          <button type="button" data-j="Akikah">Akikah</button>
+        </div>
+      </div>
+    </div>
     <div class="detail-actions">
       <button type="button" class="btn-del-pill" id="btn-an-hapus" hidden>Hapus</button>
       <button type="button" class="btn" id="btn-an-simpan">Simpan</button>
@@ -2025,21 +2055,36 @@
     var j = Math.floor(menit / 60), m = menit % 60;
     return (j ? j + ' jam ' : '') + (m ? m + ' menit' : '');
   }
+  function hashPin(p) {
+    var s = String(p || '') + '|qurban1448';
+    if (window.crypto && crypto.subtle && window.TextEncoder) {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (buf) {
+        return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+      });
+    }
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return Promise.resolve('f' + (h >>> 0).toString(16));
+  }
   function cobaLogin() {
     if (_pinJalan) return;
     var pin = $('lg-pin').value.trim();
     if (!pin) { toast('Masukkan PIN dulu'); $('lg-pin').focus(); return; }
-    _pinJalan = true;
     var b = $('btn-login'), err = $('lg-err');
-    err.hidden = true; b.disabled = true; b.textContent = 'Memeriksa…';
-    panggil('cekPin', [pin], function (res) {
-      _pinJalan = false; b.disabled = false; b.textContent = 'Masuk';
-      if (res && res.ok) {
-        $('lg-pin').value = ''; err.hidden = true;
-        if (res.data && res.data.peserta) { D = res.data; D.atasNama = D.atasNama || []; simpanCache(); $('muat').hidden = true; }
-        setRole('admin'); bukaTab(tab); render();
-        if (!res.data) muat();
-      }
+    err.hidden = true;
+    var cachedH = '';
+    try { cachedH = localStorage.getItem('qurban_pin_h') || ''; } catch (e) {}
+    function lanjutServer() {
+      _pinJalan = true; b.disabled = true; b.textContent = 'Memeriksa…';
+      panggil('cekPin', [pin], function (res) {
+        _pinJalan = false; b.disabled = false; b.textContent = 'Masuk';
+        if (res && res.ok) {
+          hashPin(pin).then(function (hv) { try { localStorage.setItem('qurban_pin_h', hv); } catch (e) {} });
+          $('lg-pin').value = ''; err.hidden = true;
+          if (res.data && res.data.peserta) { D = res.data; D.atasNama = D.atasNama || []; simpanCache(); $('muat').hidden = true; }
+          setRole('admin'); bukaTab(tab); render();
+          if (!res.data) muat();
+        }
       else if (res && res.locked) {
         err.textContent = 'Salah 4×. Login dikunci ' + fmtJeda(res.sisaMenit || 720) + '.';
         err.hidden = false; $('lg-pin').value = '';
@@ -2048,7 +2093,20 @@
         err.textContent = 'PIN salah' + sisa + '.';
         err.hidden = false; $('lg-pin').select();
       }
-    }, function (m) { _pinJalan = false; b.disabled = false; b.textContent = 'Masuk'; err.textContent = m; err.hidden = false; });
+      }, function (m) { _pinJalan = false; b.disabled = false; b.textContent = 'Masuk'; err.textContent = m; err.hidden = false; });
+    }
+    if (cachedH) {
+      hashPin(pin).then(function (hv) {
+        if (hv === cachedH) {
+          $('lg-pin').value = ''; err.hidden = true;
+          setRole('admin'); bukaTab(tab); render(); muat();
+        } else {
+          lanjutServer();
+        }
+      });
+    } else {
+      lanjutServer();
+    }
   }
   $('btn-lupa-pin').addEventListener('click', function () {
     $('lg-form-pin').hidden = true; $('lg-form-reset').hidden = false;
@@ -2081,6 +2139,7 @@
       b.disabled = false; b.textContent = 'Simpan PIN baru';
       $('rs-kode').value = ''; $('rs-pin').value = '';
       $('lg-form-reset').hidden = true; $('lg-form-pin').hidden = false;
+      hashPin(pinBaru).then(function (hv) { try { localStorage.setItem('qurban_pin_h', hv); } catch (e) {} });
       $('lg-err').hidden = true;
       toast('PIN berhasil diubah. Silakan masuk ✓');
     }, function (m) { b.disabled = false; b.textContent = 'Simpan PIN baru'; toast(m); });
@@ -2114,10 +2173,10 @@
     });
     function cekKb() {
       var h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-      if (h < baseH * 0.80) { kbWasOpen = true; return; }
-      if (kbWasOpen && h >= baseH * 0.88 && inputs.indexOf(document.activeElement) >= 0) {
+      if (h < baseH * 0.80) { kbWasOpen = true; scr.classList.add('kb-open'); return; }
+      if (kbWasOpen && h >= baseH * 0.90) {
         kbWasOpen = false;
-        document.activeElement.blur();
+        scr.classList.remove('kb-open');
       }
     }
     if (window.visualViewport) window.visualViewport.addEventListener('resize', cekKb);
@@ -2137,8 +2196,9 @@
 
   if ($('btn-menu-tutup')) $('btn-menu-tutup').addEventListener('click', function () { $('menu-screen').hidden = true; });
   window.addEventListener('popstate', function () {
-    if ($('sheet').classList.contains('open')) { tutup(); return; }
-    if (!$('menu-screen').hidden) { $('menu-screen').hidden = true; }
+    if ($('sheet').classList.contains('open')) { _fromPop = true; tutup(); _fromPop = false; return; }
+    if (!$('menu-screen').hidden) { $('menu-screen').hidden = true; return; }
+    if ($('lg-form-reset') && !$('lg-form-reset').hidden) { $('lg-form-reset').hidden = true; $('lg-form-pin').hidden = false; }
   });
   $('btn-logout').addEventListener('click', function () { $('menu-screen').hidden = true; tutup(); setRole(''); toast('Keluar dari akun pengurus'); });
 
@@ -2444,9 +2504,11 @@
   })();
 
   // ---------- Lembar bawah ----------
+  var _fromPop = false;
   function bukaSheet(v) {
     ['detail', 'peserta', 'pilih', 'atur', 'periode', 'perform', 'an'].forEach(function (x) { $('v-' + x).hidden = x !== v; });
     $('sheet').classList.add('open'); $('bg').classList.add('open'); $('sheet').scrollTop = 0; syncSheetKb();
+    try { if (!history.state || !history.state.sheet) history.pushState({ sheet: 1, menu: !$('menu-screen').hidden }, ''); } catch (e) {}
   }
   var _kbRaf = 0;
   function syncSheetKb() {
@@ -2470,7 +2532,17 @@
     window.visualViewport.addEventListener('resize', syncSheetKb);
     window.visualViewport.addEventListener('scroll', syncSheetKb);
   }
-  function tutup() { tutupKalk(); $('sheet').classList.remove('open'); $('bg').classList.remove('open'); $('sheet').style.bottom = ''; $('sheet').style.maxHeight = ''; aktif = null; editS = null; }
+  function tutup() {
+    var wasOpen = $('sheet').classList.contains('open');
+    tutupKalk(); $('sheet').classList.remove('open'); $('bg').classList.remove('open');
+    $('sheet').style.bottom = ''; $('sheet').style.maxHeight = ''; aktif = null; editS = null;
+    try { if (wasOpen && !_fromPop && history.state && history.state.sheet) history.back(); } catch (e) {}
+  }
+  $('sheet').addEventListener('focusin', function (e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) {
+      setTimeout(function () { syncSheetKb(); if (e.target.scrollIntoView) e.target.scrollIntoView({ block: 'nearest' }); }, 120);
+    }
+  });
   $('bg').addEventListener('click', tutup);
   $('sheet').addEventListener('click', function (e) { if (e.target.closest('[data-tutup]')) tutup(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutup(); });
@@ -2635,7 +2707,7 @@
     var pinBaru = $('a-pin').value.replace(/\D/g, '').slice(0, 6);
     if ($('a-pin').value.trim() && pinBaru.length < 4) { toast('PIN minimal 4 angka'); $('a-pin').focus(); return; }
     var p = { masjid: $('a-masjid').value.trim() || "Masjid Baitussa'adah" };
-    if (pinBaru) p.pin = pinBaru;
+    if (pinBaru) { p.pin = pinBaru; hashPin(pinBaru).then(function (hv) { try { localStorage.setItem('qurban_pin_h', hv); } catch (e) {} }); }
     D.pengaturan = { masjid: p.masjid }; $('a-pin').value = '';
     simpanCache(); antri('simpanPengaturan', [p]); render(); tutup(); toast(pinBaru ? 'Pengaturan & PIN disimpan' : 'Pengaturan disimpan');
   });
@@ -2729,13 +2801,14 @@
 
   // ---------- Daftar berqurban / akikah ----------
   function setJenis(j) { jenisAn = j === 'Akikah' ? 'Akikah' : 'Qurban'; $('an-jenis').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.j === jenisAn); }); }
-  function isiChipsAn() {
+  function isiChipsAn(buka) {
     var v = $('an-anggota').value.trim().toLowerCase();
     var nama = D.peserta.filter(function (p) { return p.periodeId === per().id; }).map(function (p) { return p.nama; });
     (D.atasNama || []).forEach(function (x) { if (nama.indexOf(x.anggota) < 0) nama.push(x.anggota); });
     nama.sort(function (a, b) { return a.localeCompare(b); });
     $('an-chips').innerHTML = nama.map(function (n) { return '<button type="button" data-nm="' + esc(n) + '"' + (n.toLowerCase() === v ? ' class="on"' : '') + '>' + esc(n) + '</button>'; }).join('');
-    $('an-chips').hidden = !nama.length;
+    if (buka === false || !nama.length) $('an-chips').hidden = true;
+    else if (buka === true) $('an-chips').hidden = false;
   }
   function bukaAn(id) {
     var x = id ? (D.atasNama || []).filter(function (a) { return a.id === id; })[0] : null;
@@ -2745,7 +2818,7 @@
     $('an-anggota').value = x ? x.anggota : ''; $('an-nama').value = x ? x.atasNama : '';
     setJenis(x ? x.jenis : (filterAn === 'Akikah' ? 'Akikah' : 'Qurban'));
     $('btn-an-hapus').hidden = !x; $('btn-an-simpan').textContent = 'Simpan';
-    isiChipsAn(); bukaSheet('an');
+    isiChipsAn(false); bukaSheet('an');
   }
   function hapusAn(id) {
     var x = (D.atasNama || []).filter(function (a) { return a.id === id; })[0]; if (!x) return;
@@ -2759,8 +2832,16 @@
     if (u) { if (!isAdmin()) { toast('Mode Jamaah: hanya bisa melihat data'); return; } bukaAn(u.dataset.ean); } else if (h) hapusAn(h.dataset.han);
   });
   $('an-jenis').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setJenis(b.dataset.j); });
-  $('an-chips').addEventListener('click', function (e) { var b = e.target.closest('[data-nm]'); if (b) { $('an-anggota').value = b.dataset.nm; isiChipsAn(); $('an-nama').focus(); } });
-  $('an-anggota').addEventListener('input', isiChipsAn);
+  $('btn-an-dd').addEventListener('click', function () {
+    if ($('an-chips').hidden) isiChipsAn(true); else $('an-chips').hidden = true;
+  });
+  $('an-chips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-nm]'); if (!b) return;
+    $('an-anggota').value = b.dataset.nm; isiChipsAn(false);
+    if (!$('an-nama').value.trim()) $('an-nama').focus();
+  });
+  $('an-anggota').addEventListener('focus', function () { isiChipsAn(true); });
+  $('an-anggota').addEventListener('input', function () { isiChipsAn(); });
   $('btn-an-simpan').addEventListener('click', function () {
     var ang = $('an-anggota').value.trim().replace(/\s+/g, ' '), nm = $('an-nama').value.trim().replace(/\s+/g, ' ');
     if (!ang) { toast('Isi nama anggotanya dulu'); $('an-anggota').focus(); return; }
