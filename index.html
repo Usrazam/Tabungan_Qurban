@@ -1183,12 +1183,25 @@
     --gold: #ff9500 !important;
     --gold-soft: rgba(255, 149, 0, .14) !important;
   }
-  :root[data-theme="dark"] {
-    --bg: #000000 !important; --panel: #1c1c1e !important; --panel2: #2c2c2e !important;
-    --line: rgba(255, 255, 255, .14) !important; --text: #ffffff !important; --muted: #98989d !important;
-    --brand: #0a84ff !important; --brand2: #409cff !important;
-    --brand-soft: rgba(10, 132, 255, .2) !important; --brand-text: #64b5ff !important;
-    --green: #30d158 !important; --red: #ff453a !important; --red-soft: rgba(255, 69, 58, .18) !important;
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]), html:not([data-theme="light"]) {
+      --bg: #0e1411 !important; --panel: #18201c !important; --panel2: #222c27 !important;
+      --line: rgba(255, 255, 255, .12) !important; --text: #f2f5f3 !important; --muted: #9aa69f !important;
+      --brand: #329868 !important; --brand2: #267851 !important;
+      --brand-soft: rgba(50, 152, 104, .20) !important; --brand-text: #5cd497 !important;
+      --green: #32d74b !important; --red: #ff453a !important; --red-soft: rgba(255, 69, 58, .18) !important;
+      --gold: #ff9f0a !important; --gold-soft: rgba(255, 159, 10, .18) !important;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"], html[data-theme="dark"] {
+    --bg: #0e1411 !important; --panel: #18201c !important; --panel2: #222c27 !important;
+    --line: rgba(255, 255, 255, .12) !important; --text: #f2f5f3 !important; --muted: #9aa69f !important;
+    --brand: #329868 !important; --brand2: #267851 !important;
+    --brand-soft: rgba(50, 152, 104, .20) !important; --brand-text: #5cd497 !important;
+    --green: #32d74b !important; --red: #ff453a !important; --red-soft: rgba(255, 69, 58, .18) !important;
+    --gold: #ff9f0a !important; --gold-soft: rgba(255, 159, 10, .18) !important;
+    color-scheme: dark;
   }
 
   /* Hero card: clean iOS Mosque Green gradient */
@@ -1334,9 +1347,30 @@
 
 
   /* ===== Proper Typographic Hierarchy: Header > Card Title > List Name > List Value ===== */
-  header { gap: 6px !important; }
-  header h1 { font-size: clamp(.98rem, 4.25vw, 1.24rem) !important; font-weight: 700 !important; letter-spacing: -.03em !important; }
-  header small { font-size: .7rem !important; }
+  header { gap: 11px !important; padding-bottom: 12px !important; margin-bottom: 12px !important; border-bottom: 1px solid rgba(60, 60, 67, .10); }
+  .hd-badge {
+    width: 42px; height: 42px; border-radius: 12px; flex: none; display: grid; place-items: center;
+    background: linear-gradient(145deg, #2f7a57 0%, #1c4f37 100%); color: #fff;
+    box-shadow: 0 4px 10px -2px rgba(43, 110, 79, .35), inset 0 1px 0 rgba(255, 255, 255, .22);
+    transition: transform .15s ease;
+  }
+  .hd-badge:active { transform: scale(.94); opacity: .9; }
+  header h1 { font-size: clamp(1.12rem, 4.6vw, 1.32rem) !important; font-weight: 700 !important; letter-spacing: -.03em !important; }
+  header small { font-size: .74rem !important; color: var(--brand-text) !important; font-weight: 600 !important; }
+  #menu-screen {
+    position: fixed; inset: 0; z-index: 15; background: var(--bg); overflow-y: auto;
+    padding: max(14px, env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  .ms-wrap { max-width: 720px; margin: 0 auto; }
+  .ms-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .ms-back { display: inline-flex; align-items: center; gap: 4px; font-size: .95rem; font-weight: 600; color: var(--brand-text); padding: 6px 2px; }
+  .ms-title { font-size: .96rem; font-weight: 700; color: var(--text); }
+  .ms-hero { display: flex; align-items: center; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 18px; }
+  .ms-hero .hd-badge { width: 46px; height: 46px; border-radius: 13px; }
+  .ms-hero b { display: block; font-size: 1.08rem; font-weight: 700; letter-spacing: -.02em; }
+  .ms-hero small { display: block; font-size: .78rem; color: var(--brand-text); font-weight: 600; margin-top: 2px; }
+  .ms-sec { font-size: .74rem; font-weight: 700; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 18px 4px 8px; }
+  #menu-screen.is-jamaah .b-ubah, #menu-screen.is-jamaah #btn-per-baru, #menu-screen.is-jamaah #ms-admin-sec { display: none !important; }
   .per-pill, .jamaah-pill { padding: 4px 8px !important; font-size: .72rem !important; }
   .ios-nm { font-size: .88rem !important; font-weight: 600 !important; }
   .ios-val { font-size: .82rem !important; font-weight: 600 !important; }
@@ -1355,6 +1389,159 @@
   .seg button { font-size: .78rem !important; }
   nav button { font-size: .68rem !important; }
 
+
+  .lg-err { font-size: .8rem; font-weight: 600; color: #d70015; margin: -2px 0 12px; text-align: center; }
+  .lg-forgot { display: block; width: 100%; margin-top: 12px; padding: 4px; font-size: .82rem; font-weight: 600; color: #2b6e4f; text-align: center; }
+  .rs-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .rs-ic { width: 42px; height: 42px; border-radius: 12px; background: #e8f2ec; color: #2b6e4f; display: grid; place-items: center; flex: none; }
+  .rs-head b { display: block; font-size: .98rem; font-weight: 700; color: #1c1c1e; line-height: 1.25; }
+  .rs-head small { display: block; font-size: .78rem; color: #6c6c70; margin-top: 2px; line-height: 1.35; }
+  .rs-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #eceef0; }
+  .rs-link { font-size: .8rem; font-weight: 600; color: #2b6e4f; padding: 4px 2px; }
+  .rs-link.muted { color: #6c6c70; }
+
+
+  /* ===== Compact #per-list & Global Font-Size Audit ===== */
+  #per-list { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  #per-list .per-li { border: 0 !important; border-radius: 0 !important; margin: 0 !important; padding: 9px 12px !important; background: transparent !important; gap: 10px; }
+  #per-list .per-li + .per-li { border-top: 1px solid var(--line) !important; }
+  #per-list .per-li.on { background: var(--brand-soft) !important; }
+  #per-list .per-li .pilih-per { gap: 10px; }
+  #per-list .per-li .rd { width: 18px; height: 18px; border-width: 1.5px; }
+  #per-list .per-li.on .rd::after { width: 9px; height: 9px; }
+  #per-list .per-li b { font-size: .9rem !important; font-weight: 700; display: inline; }
+  #per-list .per-li .per-dt { font-size: .74rem; color: var(--muted); font-weight: 500; margin-left: 5px; }
+  #per-list .per-li small { display: block; font-size: .74rem !important; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #per-list .b-ubah { width: 32px !important; height: 32px !important; border-radius: 8px !important; }
+  .ms-back { font-size: .9rem !important; }
+  .ms-title { font-size: .92rem !important; }
+  .ms-hero { padding: 12px 14px !important; margin-bottom: 14px !important; }
+  .ms-hero b { font-size: 1rem !important; }
+  .ms-hero small { font-size: .74rem !important; }
+  .ms-sec { font-size: .7rem !important; margin: 14px 4px 6px !important; }
+  .ios-f-row > span, .ios-f-row input { font-size: .88rem !important; }
+  #menu-screen .btn, #menu-screen .btn-del-pill { height: 44px !important; font-size: .9rem !important; }
+  .pg-hd h1 { font-size: 1.2rem !important; }
+  .pg-hd small { font-size: .76rem !important; }
+  .stat-cell b { font-size: 1.04rem !important; }
+  .ios-sub { font-size: .74rem !important; }
+  .vm-row { width: 100%; text-align: left; justify-content: space-between; cursor: pointer; }
+  .vm-val { font-size: .88rem; color: var(--muted); font-weight: 500; }
+  .vm-val b { color: var(--text); font-weight: 600; }
+  .ms-close { width: 32px; height: 32px; border-radius: 50%; background: var(--panel2); color: var(--muted); font-size: .88rem; font-weight: 700; display: grid; place-items: center; flex: none; }
+  .ms-close:active { opacity: .75; }
+
+  /* ===== Animasi Ringan (GPU-Only untuk HP RAM 4GB) ===== */
+  @keyframes tabIn {
+    from { opacity: 0; transform: translate3d(0, 6px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes menuIn {
+    from { opacity: 0; transform: translate3d(0, 14px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  section:not([hidden]) {
+    animation: tabIn .18s cubic-bezier(.22, 1, .36, 1) both;
+    will-change: transform, opacity;
+  }
+  #menu-screen:not([hidden]) {
+    animation: menuIn .2s cubic-bezier(.22, 1, .36, 1) both;
+    will-change: transform, opacity;
+  }
+  .btn, .fab, nav button, .seg button, .per-li, .vm-row {
+    transition: transform .12s ease, opacity .12s ease;
+  }
+  .btn:active, .per-li:active, .vm-row:active { transform: scale(.98); }
+  .fab:active { transform: scale(.92); }
+  nav button:active { transform: scale(.93); }
+  .sheet { transition: transform .24s cubic-bezier(.22, 1, .36, 1) !important; }
+  .bg { transition: opacity .2s ease, visibility .2s ease !important; }
+  .pb i { transition: width .45s cubic-bezier(.22, 1, .36, 1); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+
+  /* ===== Dark Mode & Desktop/Laptop Responsive Audit ===== */
+  .sheet, #sheet:has(#v-detail:not([hidden])) { background: var(--bg) !important; }
+  header { border-bottom-color: var(--line) !important; }
+  .grip { background: var(--line) !important; }
+  :root[data-theme="dark"] .hari-bar b, html[data-theme="dark"] .hari-bar b { color: var(--brand-text) !important; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .hari-bar b { color: var(--brand-text) !important; }
+    :root:not([data-theme="light"]) .detail-topzone { background: #1e2b23 !important; }
+    :root:not([data-theme="light"]) .ss-ok { background: #1c2c23 !important; }
+    :root:not([data-theme="light"]) .ss-sisa { background: #2d1e1d !important; }
+    :root:not([data-theme="light"]) .rw-acc-body { background: #161d19 !important; }
+    :root:not([data-theme="light"]) nav { background: var(--panel) !important; }
+  }
+  :root[data-theme="dark"] nav, html[data-theme="dark"] nav { background: var(--panel) !important; }
+
+  @media (min-width: 860px) {
+    html:not(.paksa-hp) .wrap {
+      max-width: 1060px !important;
+      padding: 86px 28px 56px !important;
+    }
+    html:not(.paksa-hp) nav {
+      top: 14px; bottom: auto; left: 50%; right: auto;
+      transform: translateX(-50%);
+      width: calc(100% - 56px); max-width: 1004px;
+      border-radius: 16px; border: 1px solid var(--line);
+      box-shadow: var(--shadow); padding: 6px;
+      background: var(--panel);
+    }
+    html:not(.paksa-hp) nav button {
+      flex-direction: row !important; gap: 8px !important;
+      padding: 9px 14px !important; font-size: .86rem !important;
+      border-radius: 11px;
+    }
+    html:not(.paksa-hp) nav button.on { background: var(--brand-soft); }
+    html:not(.paksa-hp) nav button span { background: transparent !important; width: auto; height: auto; padding: 0; }
+    html:not(.paksa-hp) .fab {
+      bottom: 28px;
+      right: max(28px, calc(50% - 502px));
+    }
+    html:not(.paksa-hp) #beranda:not([hidden]) {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 18px;
+      align-items: start;
+    }
+    html:not(.paksa-hp) #beranda #b-hitung {
+      grid-column: 1 / -1;
+      margin-bottom: 0;
+    }
+    html:not(.paksa-hp) #beranda .hero,
+    html:not(.paksa-hp) #beranda .stat-strip,
+    html:not(.paksa-hp) #beranda .card:has(#b-terakhir) {
+      grid-column: 1;
+      margin-bottom: 0;
+    }
+    html:not(.paksa-hp) #beranda .card:has(#b-belum-list) {
+      grid-column: 2;
+      grid-row: 2 / span 4;
+      margin-bottom: 0;
+    }
+    html:not(.paksa-hp) #s-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    html:not(.paksa-hp) .sheet {
+      top: 50%; bottom: auto; left: 50%;
+      width: calc(100% - 32px); max-width: 480px; max-height: 86vh;
+      border-radius: 20px !important;
+      border: 1px solid var(--line) !important;
+      transform: translate(-50%, -46%) scale(.96);
+      opacity: 0; pointer-events: none;
+      transition: transform .2s ease, opacity .2s ease !important;
+      padding: 20px !important;
+    }
+    html:not(.paksa-hp) .sheet.open {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1; pointer-events: auto;
+    }
+    html:not(.paksa-hp) .grip { display: none !important; }
+    html:not(.paksa-hp) .ms-wrap { max-width: 620px; padding-top: 18px; }
+  }
 </style>
 <script>
   try { var t0 = localStorage.getItem('qurban_tema'); if (t0 === 'dark' || t0 === 'light') document.documentElement.setAttribute('data-theme', t0); } catch (e) {}
@@ -1428,12 +1615,48 @@
       
     </div>
     <div class="lg-card">
-      <label class="lg-lbl" for="lg-pin">PIN Pengurus</label>
-      <div class="lg-pin-box">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        <input id="lg-pin" type="password" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN" enterkeyhint="go">
+      <div id="lg-form-pin">
+        <label class="lg-lbl" for="lg-pin">PIN Pengurus</label>
+        <div class="lg-pin-box">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <input id="lg-pin" type="password" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN" enterkeyhint="go">
+        </div>
+        <div id="lg-err" class="lg-err" hidden></div>
+        <button class="lg-btn" id="btn-login" type="button">Masuk</button>
+        <button class="lg-forgot" id="btn-lupa-pin" type="button">Lupa PIN?</button>
       </div>
-      <button class="lg-btn" id="btn-login" type="button">Masuk</button>
+      <div id="lg-form-reset" hidden>
+        <div id="rs-step1">
+          <div class="rs-head">
+            <div class="rs-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></div>
+            <div><b>Reset PIN Pengurus</b><small>Kode 6 digit akan dikirim ke email pengurus</small></div>
+          </div>
+          <button class="lg-btn" id="btn-kirim-kode" type="button">Kirim Kode ke Email</button>
+          <div class="rs-foot">
+            <button class="rs-link muted" id="btn-batal-reset" type="button">← Kembali</button>
+            <button class="rs-link" id="btn-sudah-kode" type="button">Sudah punya kode?</button>
+          </div>
+        </div>
+        <div id="rs-step2" hidden>
+          <div class="rs-head">
+            <div class="rs-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+            <div><b>Buat PIN Baru</b><small>Masukkan kode dari email dan PIN baru</small></div>
+          </div>
+          <div class="lg-pin-box" style="margin-bottom:10px">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg>
+            <input id="rs-kode" type="text" inputmode="numeric" maxlength="6" placeholder="Kode 6 digit" enterkeyhint="next">
+          </div>
+          <div class="lg-pin-box" style="margin-bottom:14px">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input id="rs-pin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN baru (4–6 angka)" enterkeyhint="done">
+          </div>
+          <button class="lg-btn" id="btn-simpan-reset" type="button">Simpan PIN Baru</button>
+          <div class="rs-foot">
+            <button class="rs-link muted" id="btn-batal-reset-2" type="button">← Kembali</button>
+            <button class="rs-link" id="btn-kirim-ulang" type="button">Kirim ulang kode</button>
+          </div>
+        </div>
+      </div>
     </div>
     <button class="lg-guest" id="btn-jamaah" type="button">Bukan pengurus? <span>Lihat sebagai Jamaah</span></button>
   </div>
@@ -1441,10 +1664,8 @@
 
 <div class="wrap">
   <header>
-    <div class="t"><small>Tabungan Qurban</small><h1 id="h-masjid">Masjid Baitussa'adah</h1></div>
-    <button class="per-pill" id="btn-periode"><span id="h-periode">1448 H</span> ▾</button>
-    <button class="jamaah-pill" id="btn-masuk-admin" hidden>Masuk</button>
-    <button class="ib" id="btn-atur" aria-label="Pengaturan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <button class="hd-badge" id="btn-menu-masjid" type="button" aria-label="Menu Masjid"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a2.2 2.2 0 0 0 1.4 2 4.5 4.5 0 0 1 2.6 4v1H8V9a4.5 4.5 0 0 1 2.6-4A2.2 2.2 0 0 0 12 3Z"/><path d="M5 10h14v10H5z"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/><path d="M3 20h18"/></svg></button>
+    <div class="t"><small>Tabungan Qurban</small><h1 id="h-masjid">Masjid Baitussa'adah</h1><span id="h-periode" hidden>1448 H</span></div>
   </header>
 
   <div class="muat" id="muat">Memuat data…</div>
@@ -1537,6 +1758,33 @@
   <button data-tab="peserta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></span>Anggota</button>
 </div></nav>
 
+<!-- Menu Masjid (Full Layar) -->
+<div id="menu-screen" hidden>
+  <div class="ms-wrap">
+    <div class="ms-hero">
+      <div class="hd-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a2.2 2.2 0 0 0 1.4 2 4.5 4.5 0 0 1 2.6 4v1H8V9a4.5 4.5 0 0 1 2.6-4A2.2 2.2 0 0 0 12 3Z"/><path d="M5 10h14v10H5z"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/><path d="M3 20h18"/></svg></div>
+      <div style="flex:1;min-width:0">
+        <b id="vm-masjid">Masjid Baitussa'adah</b>
+        <small>Tabungan Qurban · <span id="vm-periode-sub">1448 H</span></small>
+      </div>
+    </div>
+    <div class="ios-card-form">
+      <button type="button" class="ios-f-row vm-row" id="btn-periode">
+        <span>Periode Qurban</span>
+        <span class="vm-val"><b id="vm-periode">1448 H</b> ›</span>
+      </button>
+      <button type="button" class="ios-f-row vm-row" id="btn-atur">
+        <span>Pengaturan</span>
+        <span class="vm-val">›</span>
+      </button>
+      <button type="button" class="ios-f-row vm-row" id="btn-masuk-admin" hidden>
+        <span>Masuk Pengurus</span>
+        <span class="vm-val" style="color:var(--brand-text);font-weight:600">Login ›</span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <div class="bg" id="bg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true">
 
@@ -1613,13 +1861,6 @@
     </div>
   </div>
 
-  <!-- Daftar periode -->
-  <div id="v-periode" hidden>
-    <div class="detail-head-left" style="margin-bottom:14px"><b>Pilih periode</b></div>
-    <div id="per-list"></div>
-    <button class="btn ghost" id="btn-per-baru">＋ Periode baru</button>
-  </div>
-
   <!-- Tambah / ubah periode -->
   <div id="v-perform" hidden>
     <div class="detail-head-left" style="margin-bottom:14px"><b id="pf-judul">Periode baru</b></div>
@@ -1634,6 +1875,13 @@
       <button type="button" class="btn-del-pill" id="btn-pf-hapus" hidden>Hapus</button>
       <button type="button" class="btn" id="btn-pf-simpan">Simpan periode</button>
     </div>
+  </div>
+
+  <!-- Daftar periode -->
+  <div id="v-periode" hidden>
+    <div class="detail-head-left" style="margin-bottom:12px"><b>Pilih periode</b></div>
+    <div id="per-list"></div>
+    <button class="btn ghost" id="btn-per-baru" style="margin-top:10px">＋ Periode baru</button>
   </div>
 
   <!-- Pengaturan (gaya iOS) -->
@@ -1702,40 +1950,116 @@
     $('fab').hidden = !logged || !isAdmin() || tab !== 'beranda';
     $('btn-atur').hidden = !isAdmin();
     $('btn-masuk-admin').hidden = isAdmin();
+    if ($('menu-screen')) $('menu-screen').classList.toggle('is-jamaah', !isAdmin());
+
     if ($('btn-pm-add')) $('btn-pm-add').hidden = !isAdmin();
   }
   function setRole(r) { role = r; try { if (r) localStorage.setItem('qurban_role', r); else localStorage.removeItem('qurban_role'); } catch (e) {} terapkanRole(); }
+  function fmtJeda(menit) {
+    var j = Math.floor(menit / 60), m = menit % 60;
+    return (j ? j + ' jam ' : '') + (m ? m + ' menit' : '');
+  }
   function cobaLogin() {
     var pin = $('lg-pin').value.trim();
     if (!pin) { toast('Masukkan PIN dulu'); $('lg-pin').focus(); return; }
-    var b = $('btn-login'); b.disabled = true; b.textContent = 'Memeriksa…';
+    var b = $('btn-login'), err = $('lg-err');
+    err.hidden = true; b.disabled = true; b.textContent = 'Memeriksa…';
     panggil('cekPin', [pin], function (res) {
       b.disabled = false; b.textContent = 'Masuk';
-      if (res && res.ok) { $('lg-pin').value = ''; setRole('admin'); bukaTab(tab); muat(); }
-      else { toast('PIN salah. Coba lagi.'); $('lg-pin').select(); }
-    }, function (m) { b.disabled = false; b.textContent = 'Masuk'; toast(m); });
+      if (res && res.ok) { $('lg-pin').value = ''; err.hidden = true; setRole('admin'); bukaTab(tab); muat(); }
+      else if (res && res.locked) {
+        err.textContent = 'Salah 4×. Login dikunci ' + fmtJeda(res.sisaMenit || 720) + '.';
+        err.hidden = false; $('lg-pin').value = '';
+      } else {
+        var sisa = res && res.sisaCoba != null ? ' (sisa ' + res.sisaCoba + '× percobaan)' : '';
+        err.textContent = 'PIN salah' + sisa + '.';
+        err.hidden = false; $('lg-pin').select();
+      }
+    }, function (m) { b.disabled = false; b.textContent = 'Masuk'; err.textContent = m; err.hidden = false; });
   }
+  $('btn-lupa-pin').addEventListener('click', function () {
+    $('lg-form-pin').hidden = true; $('lg-form-reset').hidden = false;
+    $('rs-step1').hidden = false; $('rs-step2').hidden = true;
+  });
+  ['btn-batal-reset', 'btn-batal-reset-2'].forEach(function (id) {
+    $(id).addEventListener('click', function () {
+      $('lg-form-reset').hidden = true; $('lg-form-pin').hidden = false;
+    });
+  });
+  $('btn-sudah-kode').addEventListener('click', function () {
+    $('rs-step1').hidden = true; $('rs-step2').hidden = false; $('rs-kode').focus();
+  });
+  function kirimReset(btn) {
+    var txt0 = btn.textContent; btn.disabled = true; btn.textContent = 'Mengirim…';
+    panggil('kirimKodeReset', [], function () {
+      btn.disabled = false; btn.textContent = txt0;
+      $('rs-step1').hidden = true; $('rs-step2').hidden = false; $('rs-kode').focus();
+      toast('Kode 6 digit dikirim ke email pengurus ✓');
+    }, function (m) { btn.disabled = false; btn.textContent = txt0; toast(m); });
+  }
+  $('btn-kirim-kode').addEventListener('click', function () { kirimReset(this); });
+  $('btn-kirim-ulang').addEventListener('click', function () { kirimReset(this); });
+  $('btn-simpan-reset').addEventListener('click', function () {
+    var kode = $('rs-kode').value.trim(), pinBaru = $('rs-pin').value.replace(/\D/g, '').slice(0, 6);
+    if (!kode) { toast('Masukkan kode 6 digit dari email'); $('rs-kode').focus(); return; }
+    if (pinBaru.length < 4) { toast('PIN baru minimal 4 angka'); $('rs-pin').focus(); return; }
+    var b = this; b.disabled = true; b.textContent = 'Menyimpan…';
+    panggil('resetPinDenganKode', [kode, pinBaru], function () {
+      b.disabled = false; b.textContent = 'Simpan PIN baru';
+      $('rs-kode').value = ''; $('rs-pin').value = '';
+      $('lg-form-reset').hidden = true; $('lg-form-pin').hidden = false;
+      $('lg-err').hidden = true;
+      toast('PIN berhasil diubah. Silakan masuk ✓');
+    }, function (m) { b.disabled = false; b.textContent = 'Simpan PIN baru'; toast(m); });
+  });
   $('btn-login').addEventListener('click', cobaLogin);
   $('lg-pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') cobaLogin(); });
   (function () {
-    var pinEl = $('lg-pin'), scr = $('login-screen'), baseH = window.innerHeight;
-    pinEl.addEventListener('focus', function () {
-      if (window.innerHeight > baseH) baseH = window.innerHeight;
-      scr.classList.add('kb-open');
+    var inputs = [$('lg-pin'), $('rs-kode'), $('rs-pin')].filter(Boolean), scr = $('login-screen'), baseH = window.innerHeight, kbWasOpen = false;
+    inputs.forEach(function (el) {
+      el.addEventListener('focus', function () {
+        if (window.innerHeight > baseH) baseH = window.innerHeight;
+        kbWasOpen = false;
+        scr.classList.add('kb-open');
+      });
+      el.addEventListener('blur', function () {
+        setTimeout(function () {
+          if (inputs.indexOf(document.activeElement) < 0) {
+            kbWasOpen = false;
+            scr.classList.remove('kb-open');
+          }
+        }, 40);
+      });
     });
-    pinEl.addEventListener('blur', function () { scr.classList.remove('kb-open'); });
     function cekKb() {
       var h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-      if (h >= baseH * 0.85 && scr.classList.contains('kb-open') && document.activeElement === pinEl) {
-        pinEl.blur();
+      if (h < baseH * 0.80) { kbWasOpen = true; return; }
+      if (kbWasOpen && h >= baseH * 0.88 && inputs.indexOf(document.activeElement) >= 0) {
+        kbWasOpen = false;
+        document.activeElement.blur();
       }
     }
     if (window.visualViewport) window.visualViewport.addEventListener('resize', cekKb);
     window.addEventListener('resize', cekKb);
   })();
   $('btn-jamaah').addEventListener('click', function () { setRole('jamaah'); bukaTab('beranda'); muat(); });
-  $('btn-masuk-admin').addEventListener('click', function () { setRole(''); $('lg-pin').focus(); });
-  $('btn-logout').addEventListener('click', function () { tutup(); setRole(''); toast('Keluar dari akun pengurus'); });
+  $('btn-masuk-admin').addEventListener('click', function () { $('menu-screen').hidden = true; setRole(''); $('lg-pin').focus(); });
+  function bukaMenuMasjid() {
+    var prTxt = $('h-periode').textContent || '1448 H';
+    $('vm-masjid').textContent = (D && D.pengaturan && D.pengaturan.masjid) || 'Masjid Baitussa\'adah';
+    $('vm-periode').textContent = prTxt;
+    $('vm-periode-sub').textContent = prTxt;
+    $('menu-screen').hidden = false;
+    try { if (!history.state || !history.state.menu) history.pushState({ menu: 1 }, ''); } catch (e) {}
+  }
+  $('btn-menu-masjid').addEventListener('click', bukaMenuMasjid);
+
+  if ($('btn-menu-tutup')) $('btn-menu-tutup').addEventListener('click', function () { $('menu-screen').hidden = true; });
+  window.addEventListener('popstate', function () {
+    if ($('sheet').classList.contains('open')) { tutup(); return; }
+    if (!$('menu-screen').hidden) { $('menu-screen').hidden = true; }
+  });
+  $('btn-logout').addEventListener('click', function () { $('menu-screen').hidden = true; tutup(); setRole(''); toast('Keluar dari akun pengurus'); });
 
   var tab = 'beranda', filter = 'semua', pmTab = 'peserta', rwMode = 'nama', rwOpen = '', aktif = null, editP = null, editS = null;
 
@@ -1839,7 +2163,7 @@
   function render() {
     var H = hitung(), P = { masjid: D.pengaturan.masjid, tahun: H.PR.nama, idulAdha: H.PR.idulAdha };
     $('h-masjid').textContent = P.masjid; if ($('lg-masjid')) $('lg-masjid').textContent = P.masjid;
-    $('h-periode').textContent = H.PR.nama;
+    $('h-periode').textContent = H.PR.nama; if ($('vm-periode')) { $('vm-periode').textContent = H.PR.nama; $('vm-periode-sub').textContent = H.PR.nama; }
     // Beranda (hanya render jika aktif)
     if (tab === 'beranda') {
     $('b-total').textContent = rp(H.total);
@@ -2193,12 +2517,13 @@
   $('pl-list').addEventListener('click', function (e) { var b = e.target.closest('[data-pilih]'); if (b) bukaDetail(b.dataset.pilih); });
 
   // Pengaturan
-
   $('btn-atur').addEventListener('click', function () {
     $('a-masjid').value = D.pengaturan.masjid;
     $('a-awal').hidden = D.peserta.length > 0;
     syncTemaSw(); bukaSheet('atur');
   });
+
+
   $('btn-simpan-a').addEventListener('click', function () {
     var pinBaru = $('a-pin').value.replace(/\D/g, '').slice(0, 6);
     if ($('a-pin').value.trim() && pinBaru.length < 4) { toast('PIN minimal 4 angka'); $('a-pin').focus(); return; }
@@ -2233,16 +2558,17 @@
       var ps = D.peserta.filter(function (x) { return x.periodeId === p.id; }), ids = {};
       ps.forEach(function (x) { ids[x.id] = 1; });
       var tot = D.setoran.reduce(function (s, x) { return s + (ids[x.pesertaId] ? x.jumlah : 0); }, 0);
-      return '<div class="per-li' + (p.id === cur ? ' on' : '') + '"><button class="pilih-per" data-per="' + esc(p.id) + '"><i class="rd"></i><span><b>' + esc(p.nama) + '</b>' +
-        '<small>Idul Adha ' + tgl(p.idulAdha) + ' · ' + ps.length + ' anggota · ' + rp(tot) + ((D.atasNama || []).some(function (a) { return a.periodeId === p.id; }) ? ' · ' + D.atasNama.filter(function (a) { return a.periodeId === p.id; }).length + ' atas nama' : '') + '</small></span></button>' +
-        '<button class="b-ubah" style="width:40px;height:40px;border-radius:10px;display:grid;place-items:center" data-eper="' + esc(p.id) + '" aria-label="Ubah periode ' + esc(p.nama) + '">' + IK_UBAH + '</button></div>';
+      return '<div class="per-li' + (p.id === cur ? ' on' : '') + '"><button class="pilih-per" data-per="' + esc(p.id) + '"><i class="rd"></i><span style="min-width:0;flex:1"><b>' + esc(p.nama) + '</b><span class="per-dt">· ' + tgl(p.idulAdha) + '</span>' +
+        '<small>' + ps.length + ' anggota · ' + rp(tot) + '</small></span></button>' +
+        '<button class="b-ubah" data-eper="' + esc(p.id) + '" aria-label="Ubah periode ' + esc(p.nama) + '">' + IK_UBAH + '</button></div>';
     }).join('');
   }
-  $('btn-periode').addEventListener('click', function () { isiPeriode(); bukaSheet('periode'); });
+
+    $('btn-periode').addEventListener('click', function () { isiPeriode(); bukaSheet('periode'); });
   $('per-list').addEventListener('click', function (e) {
     var a = e.target.closest('[data-per]'), u = e.target.closest('[data-eper]');
     if (u) { bukaFormPer(u.dataset.eper); return; }
-    if (a) { setPer(a.dataset.per); filter = 'semua'; render(); tutup(); toast('Periode ' + per().nama); }
+    if (a) { setPer(a.dataset.per); filter = 'semua'; render(); tutup(); $('menu-screen').hidden = true; toast('Periode ' + per().nama); }
   });
   function bukaFormPer(id) {
     var p = id ? D.periode.filter(function (x) { return x.id === id; })[0] : null, cur = per();
@@ -2362,7 +2688,7 @@
   });
 
   // ---------- Server (PWA fetch API + fallback google.script.run) ----------
-  var API_URL = 'https://script.google.com/macros/s/AKfycbxK55HFYgs9Ege-oUEvOjBGqbBIkwtESlUU8nh-uJCEfqnthZ6JqGUySgk33CDhAvA4KQ/exec';
+  var API_URL = 'GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT_ANDA';
   function panggil(fn, args, ok, gagal) {
     if (window.google && google.script && google.script.run) {
       var r = google.script.run.withSuccessHandler(function (x) { ok && ok(x); }).withFailureHandler(function (e) { gagal && gagal(e && e.message ? e.message : String(e)); });
@@ -2384,20 +2710,49 @@
       gagal && gagal(e && e.message ? e.message : 'Gagal terhubung ke server.');
     });
   }
-  var antrian = [], jalan = false;
+  var antrian = [], jalan = false, syncErr = false, cobaUlang = 0;
+  try { var aq = JSON.parse(localStorage.getItem('qurban_antrian') || '[]'); if (Array.isArray(aq)) antrian = aq; } catch (e) {}
+  function simpanAntrian() { try { if (antrian.length) localStorage.setItem('qurban_antrian', JSON.stringify(antrian)); else localStorage.removeItem('qurban_antrian'); } catch (e) {} }
   function status() {
     var s = $('sync');
-    if (antrian.length) { s.hidden = false; s.textContent = 'Menyimpan…'; }
-    else { s.textContent = 'Tersimpan ✓'; clearTimeout(status.t); status.t = setTimeout(function () { s.hidden = true; }, 1200); }
+    if (syncErr && antrian.length) {
+      s.hidden = false; s.style.background = '#d70015'; s.style.color = '#fff';
+      s.textContent = 'Belum tersinkron (' + antrian.length + ') · Ketuk coba lagi';
+    } else if (antrian.length) {
+      s.hidden = false; s.style.background = ''; s.style.color = '';
+      s.textContent = 'Menyimpan ke Sheets…' + (antrian.length > 1 ? ' (' + antrian.length + ')' : '');
+    } else {
+      s.style.background = '#248a3d'; s.style.color = '#fff';
+      s.textContent = 'Tersimpan di Sheets ✓';
+      clearTimeout(status.t);
+      status.t = setTimeout(function () { s.hidden = true; s.style.background = ''; s.style.color = ''; }, 1800);
+    }
   }
-  function antri(fn, args) { antrian.push([fn, args]); status(); proses(); }
+  $('sync').addEventListener('click', function () { if (antrian.length && !jalan) { syncErr = false; cobaUlang = 0; status(); proses(); } });
+  window.addEventListener('beforeunload', function (e) { if (antrian.length) { e.preventDefault(); e.returnValue = ''; } });
+  function antri(fn, args) { syncErr = false; cobaUlang = 0; antrian.push([fn, args]); simpanAntrian(); status(); proses(); }
   function proses() {
     if (jalan || !antrian.length) return;
     jalan = true; var a = antrian[0];
-    panggil(a[0], a[1], function () { antrian.shift(); jalan = false; status(); proses(); },
-      function (m) { antrian = []; jalan = false; status(); toast('Gagal menyimpan: ' + m); muat(); });
+    panggil(a[0], a[1], function () {
+      antrian.shift(); simpanAntrian(); jalan = false; syncErr = false; cobaUlang = 0; status();
+      if (antrian.length) proses();
+    }, function (m) {
+      jalan = false;
+      var netErr = /terhubung|fetch|network|timeout|load/i.test(String(m || ''));
+      if (netErr && cobaUlang < 2) {
+        cobaUlang++; status(); setTimeout(proses, 2000); return;
+      }
+      if (netErr) {
+        syncErr = true; status(); toast('Koneksi lambat/putus. Ketuk tombol merah di atas untuk coba simpan lagi.');
+      } else {
+        antrian.shift(); simpanAntrian(); status(); toast('Gagal menyimpan: ' + m);
+        if (antrian.length) proses(); else muat();
+      }
+    });
   }
   function muat() {
+    if (antrian.length) { status(); proses(); return; }
     panggil('ambilSemua', [], function (d) {
       if (antrian.length) return; // jangan timpa perubahan yang sedang dikirim
       D = d; D.atasNama = D.atasNama || []; simpanCache(); $('muat').hidden = true; if ($('beranda').hidden && $('setoran').hidden && $('riwayat').hidden && $('peserta').hidden) bukaTab(tab); render();
@@ -2407,7 +2762,7 @@
   // ---------- Mulai ----------
   try { var c = JSON.parse(localStorage.getItem('qurban_data') || 'null'); if (c && c.peserta && c.periode) { c.atasNama = c.atasNama || []; D = c; $('muat').hidden = true; bukaTab('beranda'); render(); } } catch (e) {}
   terapkanRole();
-  if (role) muat();
+  if (role) { if (antrian.length) { status(); proses(); } else muat(); }
 })();
 </script>
 </body>
