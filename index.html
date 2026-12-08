@@ -5,16 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
-<title>Tabungan Qurban</title>
+<title>QURBAN 2027</title>
 <script>
   // TEMPEL URL WEB APP GOOGLE APPS SCRIPT ANDA DI BAWAH INI:
-  var API_URL = 'https://script.google.com/macros/s/AKfycbxK55HFYgs9Ege-oUEvOjBGqbBIkwtESlUU8nh-uJCEfqnthZ6JqGUySgk33CDhAvA4KQ/exec';
+  var API_URL = 'GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT_ANDA';
 </script>
 <link rel="manifest" href="manifest.json">
 <meta id="meta-theme" name="theme-color" content="#f2f2f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Tabungan Qurban">
+<meta name="apple-mobile-web-app-title" content="QURBAN 2027">
 <link rel="apple-touch-icon" href="icon-192.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1279,7 +1279,7 @@
   .lg-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
   .lg-bg::after {
     content: ""; position: absolute; inset: 0;
-    background: linear-gradient(to bottom, rgba(64,95,112,.45) 0%, rgba(10,28,19,.12) 18%, rgba(17,46,32,.48) 55%, rgba(17,46,32,.96) 88%, #112e20 100%);
+    background: linear-gradient(to bottom, #5b7e91 0%, rgba(91,126,145,.55) 8%, rgba(10,28,19,.08) 24%, rgba(17,46,32,.48) 55%, rgba(17,46,32,.96) 88%, #112e20 100%);
   }
   .lg-content {
     position: relative; z-index: 1;
@@ -1333,10 +1333,11 @@
   }
 
 
-  .lg-bg { transition: transform .2s ease; }
+  .lg-bg { transition: height .2s ease; }
   #login-screen.kb-open { justify-content: flex-start !important; }
-  #login-screen.kb-open .lg-bg { transform: translate3d(0, -32dvh, 0); }
-  #login-screen.kb-open .lg-content { padding-top: 10dvh !important; }
+  #login-screen.kb-open .lg-bg { height: 28dvh !important; }
+  #login-screen.kb-open .lg-bg img { object-position: center 22%; }
+  #login-screen.kb-open .lg-content { padding-top: 15dvh !important; padding-bottom: 16px !important; }
 
 
   .wa-soft {
@@ -1555,6 +1556,7 @@
   .font-seg button { padding: 5px 10px; border-radius: 7px; font-size: .78rem; font-weight: 600; color: var(--muted); }
   .font-seg button.on { background: var(--panel); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
   #lg-pin, #rs-pin, #a-pin { -webkit-text-security: disc; }
+  html, body { transition: background-color .22s ease; }
 </style>
 <script>
   try {
@@ -1565,7 +1567,7 @@
     var f0 = localStorage.getItem('qurban_font');
     if (f0 === 'sm') document.documentElement.style.fontSize = '14.5px';
     else if (f0 === 'lg') document.documentElement.style.fontSize = '18px';
-    var c0 = (r0 === 'admin' || r0 === 'jamaah') ? (g0 ? '#0e1411' : '#f2f2f7') : '#5b7b8c';
+    var c0 = (r0 === 'admin' || r0 === 'jamaah') ? (g0 ? '#0e1411' : '#f2f2f7') : '#5b7e91';
     var m0 = document.getElementById('meta-theme'); if (m0) m0.setAttribute('content', c0);
   } catch (e) {}
   /* Chrome HP dengan "Situs desktop": tetap tampil versi HP */
@@ -2782,7 +2784,7 @@
   }
   function syncStatusBar() {
     var loginOn = $('login-screen') && !$('login-screen').hidden;
-    var c = loginOn ? '#5b7b8c' : (isGelap() ? '#0e1411' : '#f2f2f7');
+    var c = loginOn ? '#5b7e91' : (isGelap() ? '#0e1411' : '#f2f2f7');
     var m = $('meta-theme');
     if (m && m.getAttribute('content') !== c) {
       var m2 = m.cloneNode(true);
